@@ -13,3 +13,37 @@ sources:
 
       - name: ship
         identifier: raw_gz_ship
+
+models:
+  - name: stg_raw_sales
+    description: "Staging model for raw sales data."
+
+  - name: stg_raw_product
+    description: "Staging model for raw product data."
+    columns:
+      - name: products_id
+        description: "Unique identifier of the product."
+        tests:
+          - unique
+          - not_null
+
+      - name: purchase_price
+        description: "Purchase price of the product."
+
+  - name: stg_raw_ship
+    description: "Staging model for raw shipping data." 
+    columns:
+      - name: orders_id
+        description: "Unique identifier of the order."
+        tests:
+          - unique
+          - not_null
+
+      - name: shipping_fee
+        description: "Shipping fee."
+
+      - name: log_cost
+        description: "Logistic cost."
+
+      - name: ship_cost
+        description: "Shipping cost."       
